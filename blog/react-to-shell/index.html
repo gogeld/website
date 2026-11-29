@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f4f5f7">
+    <meta name="description" content="A React2Shell field note about React Server Components, framework dependencies, and patch verification from source to deployment.">
+    <meta name="author" content="Derryle Gogel">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="React to Shell — Derryle Gogel">
+    <meta property="og:description" content="React2Shell put the deployed server bundle at the center of the exposure review.">
+    <meta property="og:url" content="https://www.derryle.com/blog/react-to-shell/">
+    <meta property="og:image" content="https://www.derryle.com/assets/social-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://www.derryle.com/blog/react-to-shell/">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../styles.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "React to Shell",
+        "description": "React2Shell put the deployed server bundle at the center of the exposure review.",
+        "dateCreated": "2026-11-29",
+        "dateModified": "2026-11-29",
+        "temporalCoverage": "2025-12-03/2025-12-08",
+        "mainEntityOfPage": "https://www.derryle.com/blog/react-to-shell/",
+        "author": {
+          "@type": "Person",
+          "name": "Derryle Gogel",
+          "url": "https://www.derryle.com/"
+        }
+      }
+    </script>
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="../../script.js" defer></script>
+    <title>React to Shell — Derryle Gogel</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header" data-header>
+      <div class="shell header-inner">
+        <a class="brand" href="../../" aria-label="Derryle Gogel, home">
+          <span class="brand-mark" aria-hidden="true">DG</span>
+          <span class="brand-name">Derryle Gogel</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="../../#about">About</a>
+          <a href="../../#capabilities">Capabilities</a>
+          <a href="../">Blog</a>
+          <a href="../../#contact">Contact</a>
+        </nav>
+      </div>
+      <span class="scroll-progress" aria-hidden="true" data-scroll-progress></span>
+    </header>
+
+    <main id="main-content">
+      <header class="article-hero">
+        <div class="shell">
+          <a class="article-back" href="../"><span aria-hidden="true">←</span> All field notes</a>
+          <div class="article-title-grid" data-reveal>
+            <p class="article-label">Application security<time datetime="2025-12-08">Timeline · December 8, 2025</time></p>
+            <div>
+              <h1>React to Shell</h1>
+              <p class="article-deck">React2Shell put the deployed server bundle at the center of the exposure review.</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <article class="article-main">
+        <div class="shell article-layout">
+          <aside class="article-aside" aria-label="Article details">
+            <p>Reading time</p>
+            <span>3 minutes</span>
+          </aside>
+          <div class="article-prose">
+            <p>A frontend team can own a server runtime without calling it one. A framework may turn a repository into a browser bundle, a server process, and a set of deployed functions. React2Shell showed why the security inventory needs to say which of those outputs a request can reach.</p>
+
+            <h2>Scope the deployed server code</h2>
+            <p>On December 3, 2025, the React team disclosed CVE-2025-55182, an unauthenticated remote code execution flaw in React Server Components. The React team credited Lachlan Davidson with the report. Its advisory distinguishes browser-only React from frameworks and bundlers that supply affected server packages. A deployment that supports React Server Components can be in scope even when the application has defined no Server Functions of its own. <a href="https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components">React’s security advisory and affected-package guidance</a></p>
+
+            <p>Start with the release artifact and its framework configuration. If the team owns several apps in one repository, inspect each deployed output. A workbench, a preview site, and a customer-facing service can use the same lockfile while shipping different sets of code.</p>
+
+            <h2>Follow the fix through the build</h2>
+            <p>Use the current patched release in the supported framework line. The React advisory has been updated with guidance for later related issues, so a first-day package pin can be out of date. Rebuild the server artifacts and redeploy them. Record the framework and resolved server package versions, the artifact identifiers, and the routes that now use them. Check preview environments and older deployments that can still handle traffic or return through a rollback.</p>
+
+            <div class="article-callout">
+              <p>A lockfile records what a build can include. The production artifact tells you what the server received.</p>
+            </div>
+
+            <h2>Scope incident evidence to the service identity</h2>
+            <p>During an exposure review, map the deployed function or process to its service account, storage permissions, and environment secrets. Preserve the request and platform logs that cover the affected route. Compare unexpected changes and outbound connections with the normal behavior of the deployed service. Where the evidence suggests compromise, use that identity map to scope credential replacement and recovery.</p>
+
+            <p>Keep the map in the release record. It should be possible to answer which artifact handled traffic on a particular day and which permissions it carried. That evidence is useful for framework updates well beyond React.</p>
+
+            <div class="article-end">
+              <a class="note-link" href="../#application-security">Browse application security notes <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="brand footer-brand" href="../../" aria-label="Derryle Gogel, home">
+          <span class="brand-mark" aria-hidden="true">DG</span>
+          <span class="brand-name">Derryle Gogel</span>
+        </a>
+        <p>Annapolis, Maryland · East Coast</p>
+        <p>© <span data-year>2026</span> Derryle Gogel</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#f4f5f7">
-    <meta name="description" content="Derryle Gogel is an Annapolis, Maryland–based engineer focused on penetration testing, cybersecurity, systems, and resilient cloud infrastructure.">
+    <meta name="description" content="Derryle Gogel is an Annapolis-based security and infrastructure engineer focused on zero-day remediation, penetration testing, and resilient cloud systems.">
     <meta name="author" content="Derryle Gogel">
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Derryle Gogel — Secure systems. Resilient cloud.">
-    <meta property="og:description" content="Annapolis-based penetration testing, cybersecurity, systems, and cloud engineering focused on infrastructure that is secure, repeatable, and built to last.">
+    <meta property="og:description" content="Penetration testing, zero-day vulnerability remediation, systems engineering, and cloud infrastructure.">
     <meta property="og:url" content="https://www.derryle.com/">
     <meta property="og:image" content="https://www.derryle.com/assets/social-card.png">
     <meta property="og:image:width" content="1200">
@@ -38,6 +38,7 @@
         },
         "knowsAbout": [
           "Penetration testing",
+          "Zero-day vulnerability remediation",
           "Cybersecurity engineering",
           "Systems engineering",
           "Cloud engineering"
@@ -242,6 +243,14 @@
             </ul>
           </article>
         </div>
+
+        <article class="capability-feature" id="zero-day-remediation" aria-labelledby="zero-day-title" data-reveal>
+          <h3 id="zero-day-title">Zero-day vulnerability remediation</h3>
+          <div>
+            <p>I help teams determine which systems are exposed, contain the risk while a fix is pending, and roll out vendor updates when they become available. I verify the fix on running systems and document any exposure that still needs incident review.</p>
+            <a class="text-link" href="#contact">Discuss a vulnerability response <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
       </section>
 
       <section class="approach" id="approach" aria-labelledby="approach-title">
@@ -309,30 +318,30 @@
           <p class="kicker">05 / Field notes</p>
           <div>
             <h2 id="notes-title">Ideas from the workbench.</h2>
-            <p>Five years of practical notes on attack paths, reliable systems, and cloud platforms—written for people who have to make the technology hold up.</p>
+            <p>Field notes on vulnerability response, reliable systems, and cloud platforms for the people who operate them.</p>
           </div>
         </div>
 
         <div class="note-preview-grid">
           <article class="note-preview" data-reveal>
-            <div class="note-meta"><time datetime="2026-07-10">Jul 10, 2026</time><span>Penetration testing</span></div>
-            <h3><a href="blog/attack-paths-are-stories/">Attack paths are stories, not spreadsheets</a></h3>
-            <p>A useful finding connects the technical weakness to the decisions an attacker can make next.</p>
-            <a class="note-link" href="blog/attack-paths-are-stories/" aria-label="Read Attack paths are stories, not spreadsheets">Read note <span aria-hidden="true">↗</span></a>
+            <div class="note-meta"><time datetime="2026-07-22">Jul 22, 2026</time><span>Disclosure timeline</span></div>
+            <h3><a href="blog/wordpress-to-shell/">WordPress to Shell</a></h3>
+            <p>How to verify which sites received the wp2shell fix and review the time each site remained exposed.</p>
+            <a class="note-link" href="blog/wordpress-to-shell/" aria-label="Read WordPress to Shell">Read note <span aria-hidden="true">↗</span></a>
           </article>
 
           <article class="note-preview" data-reveal>
-            <div class="note-meta"><time datetime="2026-04-17">Apr 17, 2026</time><span>Cloud engineering</span></div>
-            <h3><a href="blog/cloud-guardrails-teams-use/">Cloud guardrails teams will actually use</a></h3>
-            <p>The best control is visible, fast, and placed close enough to the work that it helps before deployment.</p>
-            <a class="note-link" href="blog/cloud-guardrails-teams-use/" aria-label="Read Cloud guardrails teams will actually use">Read note <span aria-hidden="true">↗</span></a>
+            <div class="note-meta"><time datetime="2026-11-22">Nov 22, 2026</time><span>Disclosure timeline</span></div>
+            <h3><a href="blog/java-to-shell/">Java to Shell</a></h3>
+            <p>Java2Shell made the running JVM, the processor, and the application’s input handling part of the same inventory.</p>
+            <a class="note-link" href="blog/java-to-shell/" aria-label="Read Java to Shell">Read note <span aria-hidden="true">↗</span></a>
           </article>
 
           <article class="note-preview" data-reveal>
-            <div class="note-meta"><time datetime="2026-01-22">Jan 22, 2026</time><span>Systems engineering</span></div>
-            <h3><a href="blog/make-failure-legible/">Make failure legible</a></h3>
-            <p>Reliable systems do not avoid every failure; they make failure understandable while there is still time to act.</p>
-            <a class="note-link" href="blog/make-failure-legible/" aria-label="Read Make failure legible">Read note <span aria-hidden="true">↗</span></a>
+            <div class="note-meta"><time datetime="2026-10-26">Oct 26, 2026</time><span>Disclosure timeline</span></div>
+            <h3><a href="blog/php-to-shell/">PHP to Shell</a></h3>
+            <p>The October PHP2Shell fixes had to reach the PHP workers handling requests, including the ones running inside Apache.</p>
+            <a class="note-link" href="blog/php-to-shell/" aria-label="Read PHP to Shell">Read note <span aria-hidden="true">↗</span></a>
           </article>
         </div>
 
@@ -347,7 +356,7 @@
             <p class="kicker">06 / Contact</p>
             <div>
               <h2 id="contact-title">Let’s build infrastructure<br>that holds up.</h2>
-              <p>Have a security assessment, systems challenge, or cloud initiative in mind? Share the essentials below or call <a class="inline-phone" href="tel:+12025995199">(202) 599-5199</a>.</p>
+              <p>Have a vulnerability to remediate, a security assessment to scope, or an infrastructure project in mind? Share the essentials below or call <a class="inline-phone" href="tel:+12025995199">(202) 599-5199</a>.</p>
             </div>
           </div>
 
@@ -377,6 +386,7 @@
                   <select id="contact-interest" name="interest" required>
                     <option value="" selected disabled>Select a focus area</option>
                     <option>Penetration testing</option>
+                    <option>Zero-day vulnerability remediation</option>
                     <option>Cybersecurity engineering</option>
                     <option>Systems engineering</option>
                     <option>Cloud engineering</option>

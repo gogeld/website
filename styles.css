@@ -696,6 +696,30 @@ h1 em {
   content: "";
 }
 
+.capability-feature {
+  display: grid;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 64px);
+  align-items: start;
+  margin-top: clamp(32px, 6vw, 84px);
+  border-left: 3px solid var(--blue);
+  padding: clamp(24px, 5vw, 56px);
+  background: var(--paper-deep);
+}
+
+.capability-feature h3 {
+  margin-bottom: 0;
+  font-size: clamp(25px, 2.8vw, 40px);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+}
+
+.capability-feature p {
+  margin-bottom: 18px;
+  color: var(--ink-soft);
+}
+
 .approach {
   overflow: hidden;
   padding-block: clamp(112px, 13vw, 184px);
@@ -977,6 +1001,17 @@ h1 em {
   padding-bottom: clamp(110px, 13vw, 190px);
 }
 
+.archive-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 26px;
+}
+
+.archive-series {
+  padding-bottom: clamp(56px, 8vw, 112px);
+}
+
 .archive-heading {
   display: flex;
   justify-content: space-between;
@@ -1185,6 +1220,12 @@ h1 em {
   gap: 10px;
   margin-block: 26px 34px;
   padding-left: 24px;
+}
+
+.article-prose p a {
+  color: var(--blue-dark);
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 
 .article-prose strong {
@@ -1658,6 +1699,10 @@ h1 em {
 
   .capability-card > p {
     min-height: 0;
+  }
+
+  .capability-feature {
+    grid-template-columns: 1fr;
   }
 
   .approach-heading {

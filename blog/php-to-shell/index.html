@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f4f5f7">
+    <meta name="description" content="A PHP2Shell field note on request handling, web runtime inventory, and verifying that the October security updates are active.">
+    <meta name="author" content="Derryle Gogel">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="PHP to Shell — Derryle Gogel">
+    <meta property="og:description" content="The October PHP2Shell fixes had to reach the PHP workers handling requests, including the ones running inside Apache.">
+    <meta property="og:url" content="https://www.derryle.com/blog/php-to-shell/">
+    <meta property="og:image" content="https://www.derryle.com/assets/social-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://www.derryle.com/blog/php-to-shell/">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../styles.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "PHP to Shell",
+        "description": "The October PHP2Shell fixes had to reach the PHP workers handling requests, including the ones running inside Apache.",
+        "dateCreated": "2026-11-29",
+        "dateModified": "2026-11-29",
+        "temporalCoverage": "2026-10-21/2026-10-26",
+        "mainEntityOfPage": "https://www.derryle.com/blog/php-to-shell/",
+        "author": {
+          "@type": "Person",
+          "name": "Derryle Gogel",
+          "url": "https://www.derryle.com/"
+        }
+      }
+    </script>
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="../../script.js" defer></script>
+    <title>PHP to Shell — Derryle Gogel</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header" data-header>
+      <div class="shell header-inner">
+        <a class="brand" href="../../" aria-label="Derryle Gogel, home">
+          <span class="brand-mark" aria-hidden="true">DG</span>
+          <span class="brand-name">Derryle Gogel</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="../../#about">About</a>
+          <a href="../../#capabilities">Capabilities</a>
+          <a href="../">Blog</a>
+          <a href="../../#contact">Contact</a>
+        </nav>
+      </div>
+      <span class="scroll-progress" aria-hidden="true" data-scroll-progress></span>
+    </header>
+
+    <main id="main-content">
+      <header class="article-hero">
+        <div class="shell">
+          <a class="article-back" href="../"><span aria-hidden="true">←</span> All field notes</a>
+          <div class="article-title-grid" data-reveal>
+            <p class="article-label">Application security<time datetime="2026-10-26">Timeline · October 26, 2026</time></p>
+            <div>
+              <h1>PHP to Shell</h1>
+              <p class="article-deck">The October PHP2Shell fixes had to reach the PHP workers handling requests, including the ones running inside Apache.</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <article class="article-main">
+        <div class="shell article-layout">
+          <aside class="article-aside" aria-label="Article details">
+            <p>Reading time</p>
+            <span>3 minutes</span>
+          </aside>
+          <div class="article-prose">
+            <p>Updating the PHP package is easy to record. Proving that the updated runtime answers a request takes a little more work. A server may have different PHP binaries for scheduled jobs, interactive commands, and web traffic. A successful version check in an administrator’s shell covers the binary launched by that shell.</p>
+
+            <h2>The interpreter owns part of the request</h2>
+            <p>On October 21, 2026, PHP released security fixes for CVE-2026-109618 and CVE-2026-109619, two memory-management flaws that can allow unauthenticated remote code execution. One involves cleanup after an allocation failure. The other involves request state that remains after its memory is freed. The initial upstream fixes were 8.5.12, 8.4.27, 8.3.36, and 8.2.35. The project highlighted higher risk for Apache deployments using <code>mod_php</code> and included PHP-FPM and other web runtimes in its update guidance. Use the current package advisory for a distribution-maintained build or backport. <a href="https://www.php.net/archive/2026.php">PHP’s October security announcement</a> · <a href="https://access.redhat.com/security/vulnerabilities/RHSB-2026-013">Red Hat’s PHP2Shell bulletin</a></p>
+
+            <p>Application authentication protects the routes it controls. PHP itself handles some request processing before the application can make that decision. That makes the hosting model and runtime configuration useful facts to have alongside the framework and CMS versions.</p>
+
+            <h2>Follow a request to the worker</h2>
+            <p>Map each virtual host to the Apache process, PHP-FPM pool, or managed runtime serving it. On platforms that run several PHP versions, use the effective mapping for each site. For a container deployment, record the running image digest and check that the new image includes the fixed runtime. Coordinate restarts or replacements with the team responsible for the web tier so older workers drain out of service.</p>
+
+            <div class="article-callout">
+              <p>The evidence belongs to the web tier that accepted the request. Record its active build, worker replacement time, and deployment owner.</p>
+            </div>
+
+            <h2>Close the rollout with a normal request</h2>
+            <p>Verify the effective web runtime using trusted deployment or service diagnostics. Run a normal upload or session-dependent workflow after replacement, especially when temporary settings changed. Watch worker exits, request errors, and pool health during the rollout. For systems that served vulnerable code, preserve application and web-server logs and review unexpected file and process changes against the last trusted deployment.</p>
+
+            <p>The most reusable result is the map from hostname to runtime. The next urgent PHP update can start with a list of named owners and confirmed live workers.</p>
+
+            <div class="article-end">
+              <a class="note-link" href="../wordpress-to-shell/">Next note · WordPress to Shell <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="brand footer-brand" href="../../" aria-label="Derryle Gogel, home">
+          <span class="brand-mark" aria-hidden="true">DG</span>
+          <span class="brand-name">Derryle Gogel</span>
+        </a>
+        <p>Annapolis, Maryland · East Coast</p>
+        <p>© <span data-year>2026</span> Derryle Gogel</p>
+      </div>
+    </footer>
+  </body>
+</html>

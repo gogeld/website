@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f4f5f7">
+    <meta name="description" content="A defensive analysis of Java2Shell and CVE-2026-114938 covering live JVM inventory, vendor fixes, and verification.">
+    <meta name="author" content="Derryle Gogel">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Java to Shell — Derryle Gogel">
+    <meta property="og:description" content="Java2Shell made the running JVM, the processor, and the application’s input handling part of the same inventory.">
+    <meta property="og:url" content="https://www.derryle.com/blog/java-to-shell/">
+    <meta property="og:image" content="https://www.derryle.com/assets/social-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://www.derryle.com/blog/java-to-shell/">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../styles.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Java to Shell",
+        "description": "Java2Shell made the running JVM, the processor, and the application’s input handling part of the same inventory.",
+        "dateCreated": "2026-11-29",
+        "dateModified": "2026-11-29",
+        "temporalCoverage": "2026-11-17/2026-11-22",
+        "mainEntityOfPage": "https://www.derryle.com/blog/java-to-shell/",
+        "author": {
+          "@type": "Person",
+          "name": "Derryle Gogel",
+          "url": "https://www.derryle.com/"
+        }
+      }
+    </script>
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="../../script.js" defer></script>
+    <title>Java to Shell — Derryle Gogel</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header" data-header>
+      <div class="shell header-inner">
+        <a class="brand" href="../../" aria-label="Derryle Gogel, home">
+          <span class="brand-mark" aria-hidden="true">DG</span>
+          <span class="brand-name">Derryle Gogel</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="../../#about">About</a>
+          <a href="../../#capabilities">Capabilities</a>
+          <a href="../">Blog</a>
+          <a href="../../#contact">Contact</a>
+        </nav>
+      </div>
+      <span class="scroll-progress" aria-hidden="true" data-scroll-progress></span>
+    </header>
+
+    <main id="main-content">
+      <header class="article-hero">
+        <div class="shell">
+          <a class="article-back" href="../"><span aria-hidden="true">←</span> All field notes</a>
+          <div class="article-title-grid" data-reveal>
+            <p class="article-label">Application security<time datetime="2026-11-22">Timeline · November 22, 2026</time></p>
+            <div>
+              <h1>Java to Shell</h1>
+              <p class="article-deck">Java2Shell made the running JVM, the processor, and the application’s input handling part of the same inventory.</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <article class="article-main">
+        <div class="shell article-layout">
+          <aside class="article-aside" aria-label="Article details">
+            <p>Reading time</p>
+            <span>3 minutes</span>
+          </aside>
+          <div class="article-prose">
+            <p>A host inventory can say “Java 17” and leave out the runtime that handles customer requests. A service might ship its own JVM, get one from a container base image, or start a different binary through its service manager. Java2Shell makes those differences part of the response.</p>
+
+            <h2>Start with the vendor’s build matrix</h2>
+            <p>Oracle’s November 17, 2026 security update lists CVE-2026-114938 under the compiler component for affected Java SE and GraalVM builds. Canonical’s notice credits Albert Yang and Quang Luong and describes possible remote code execution or denial of service. Use the advisory for the exact build and distribution that supply the process, especially when a product includes its own runtime. <a href="https://www.oracle.com/security-alerts/cspunov2026.html">Oracle’s Java SE risk matrix</a> · <a href="https://ubuntu.com/security/notices/USN-9157-1">Canonical’s OpenJDK notice</a></p>
+
+            <p>VisibleThread’s product advisory identifies an optimized Base64 decoder and explains why CPU capabilities and application input matter to its exposure assessment. That makes a platform move relevant. A service restored onto a different node pool may see different processor features even with the same application image. Record the architecture and relevant capabilities alongside the JVM and the service that handles the input. <a href="https://support.visiblethread.com/hc/en-us/articles/40882317899922-Security-Announcement-CVE-2026-114938-Java2Shell">VisibleThread’s deployment assessment</a></p>
+
+            <h2>Measure the JVM serving the request</h2>
+            <p>Begin with service definitions, deployment manifests, and the images they resolve to. Where the JVM permits diagnostic attachment, <code>jcmd &lt;pid&gt; VM.version</code> reports the version of the selected process. For a bundled runtime, use the application vendor’s update instructions and preserve the build identifier from the running service. <a href="https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html">Oracle’s jcmd reference</a></p>
+
+            <p>Roll the update through each pool, including schedulers and workers that may restart on a slower cadence than the front end. Verify the running build and deployment digest after restart or replacement. Test a representative application request and check crash and restart rates against the pre-change baseline before advancing the rollout.</p>
+
+            <div class="article-callout">
+              <p>A runtime inventory should be able to name the process, its vendor build, and the deployment that will replace it.</p>
+            </div>
+
+            <h2>Give each unknown an owner</h2>
+            <p>A rebuild time says when a new artifact was available. A restart time says when it took over. Keep both on the remediation record and flag services where the runtime vendor or running build is still unknown. For an exposed service with suspicious crashes or behavior, preserve the service and endpoint logs before cycling the remaining instances.</p>
+
+            <div class="article-end">
+              <a class="note-link" href="../php-to-shell/">Next note · PHP to Shell <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="brand footer-brand" href="../../" aria-label="Derryle Gogel, home">
+          <span class="brand-mark" aria-hidden="true">DG</span>
+          <span class="brand-name">Derryle Gogel</span>
+        </a>
+        <p>Annapolis, Maryland · East Coast</p>
+        <p>© <span data-year>2026</span> Derryle Gogel</p>
+      </div>
+    </footer>
+  </body>
+</html>

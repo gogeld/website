@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f4f5f7">
+    <meta name="description" content="A Dirty Pipe retrospective on Linux page-cache integrity, vendor backports, and trusted recovery evidence.">
+    <meta name="author" content="Derryle Gogel">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Dirty Pipe and the limits of a read-only mount — Derryle Gogel">
+    <meta property="og:description" content="CVE-2022-0847 showed why an integrity investigation needs evidence outside the affected kernel.">
+    <meta property="og:url" content="https://www.derryle.com/blog/dirty-pipe-linux-kernel/">
+    <meta property="og:image" content="https://www.derryle.com/assets/social-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://www.derryle.com/blog/dirty-pipe-linux-kernel/">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../styles.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Dirty Pipe and the limits of a read-only mount",
+        "description": "CVE-2022-0847 showed why an integrity investigation needs evidence outside the affected kernel.",
+        "dateCreated": "2026-11-29",
+        "dateModified": "2026-11-29",
+        "temporalCoverage": "2022-03-07/2022-03-12",
+        "mainEntityOfPage": "https://www.derryle.com/blog/dirty-pipe-linux-kernel/",
+        "author": {
+          "@type": "Person",
+          "name": "Derryle Gogel",
+          "url": "https://www.derryle.com/"
+        }
+      }
+    </script>
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="../../script.js" defer></script>
+    <title>Dirty Pipe and the limits of a read-only mount — Derryle Gogel</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header" data-header>
+      <div class="shell header-inner">
+        <a class="brand" href="../../" aria-label="Derryle Gogel, home">
+          <span class="brand-mark" aria-hidden="true">DG</span>
+          <span class="brand-name">Derryle Gogel</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="../../#about">About</a>
+          <a href="../../#capabilities">Capabilities</a>
+          <a href="../">Blog</a>
+          <a href="../../#contact">Contact</a>
+        </nav>
+      </div>
+      <span class="scroll-progress" aria-hidden="true" data-scroll-progress></span>
+    </header>
+
+    <main id="main-content">
+      <header class="article-hero">
+        <div class="shell">
+          <a class="article-back" href="../"><span aria-hidden="true">←</span> All field notes</a>
+          <div class="article-title-grid" data-reveal>
+            <p class="article-label">Linux kernel security<time datetime="2022-03-12">Timeline · March 12, 2022</time></p>
+            <div>
+              <h1>Dirty Pipe and the limits of a read-only mount</h1>
+              <p class="article-deck">CVE-2022-0847 showed why an integrity investigation needs evidence outside the affected kernel.</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <article class="article-main">
+        <div class="shell article-layout">
+          <aside class="article-aside" aria-label="Article details">
+            <p>Reading time</p>
+            <span>3 minutes</span>
+          </aside>
+          <div class="article-prose">
+            <p>A read-only mount is a useful part of a hardening plan. Its guarantee depends on the kernel enforcing the boundary. Dirty Pipe is worth revisiting because it shows how an integrity assumption can fail below the permissions an operator sees.</p>
+
+            <h2>Separate permissions from integrity evidence</h2>
+            <p>Dirty Pipe, CVE-2022-0847, was publicly disclosed in March 2022. Max Kellermann reported the flaw, which affected the way Linux initialized pipe-buffer state. On affected systems, a local user could alter cached file data despite read-only access and potentially gain privileges. Red Hat and Canonical track applicability and fixes by their own package streams. <a href="https://access.redhat.com/security/vulnerabilities/RHSB-2022-002">Red Hat’s Dirty Pipe bulletin</a> · <a href="https://ubuntu.com/security/CVE-2022-0847">Canonical’s Dirty Pipe status</a></p>
+
+            <p>The useful question during response is what the host could have trusted from the affected kernel. A file permission check shows what the owner intended. An artifact comparison from a trusted environment adds a different piece of evidence. Retain the running kernel build, boot history, package records, and relevant privileged activity before the host is replaced.</p>
+
+            <h2>Use a baseline you can verify independently</h2>
+            <p>Keep package manifests, image identifiers, and signatures somewhere an ordinary workload cannot modify them. If a host shows suspicious privileged activity, compare its state with those records from a clean environment. Look at identity and deployment logs as well as files. Cached changes may be transient, so a later disk comparison has limited value on its own.</p>
+
+            <div class="article-callout">
+              <p>A trusted manifest should survive the loss of trust in the machine it describes.</p>
+            </div>
+
+            <h2>Track the fixed build into service</h2>
+            <p>Use the vendor’s fixed package for the host’s kernel stream, then verify the booted release. Refresh replacement images and recovery templates so a normal rebuild carries the fix forward. If evidence indicates compromise, use the incident process to rebuild from trusted images and review credentials and artifacts that crossed the affected host. The patch record and the integrity evidence are both worth keeping.</p>
+
+            <div class="article-end">
+              <a class="note-link" href="../#linux-kernel-security">Browse linux kernel security notes <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="brand footer-brand" href="../../" aria-label="Derryle Gogel, home">
+          <span class="brand-mark" aria-hidden="true">DG</span>
+          <span class="brand-name">Derryle Gogel</span>
+        </a>
+        <p>Annapolis, Maryland · East Coast</p>
+        <p>© <span data-year>2026</span> Derryle Gogel</p>
+      </div>
+    </footer>
+  </body>
+</html>

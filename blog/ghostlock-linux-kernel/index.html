@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f4f5f7">
+    <meta name="description" content="GhostLock and the Linux locking subsystem viewed through crash triage, containment, and verified kernel rollout.">
+    <meta name="author" content="Derryle Gogel">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="What a kernel crash can tell you about GhostLock — Derryle Gogel">
+    <meta property="og:description" content="For the GhostLock locking flaws, crash evidence and patch evidence answer different incident questions.">
+    <meta property="og:url" content="https://www.derryle.com/blog/ghostlock-linux-kernel/">
+    <meta property="og:image" content="https://www.derryle.com/assets/social-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://www.derryle.com/blog/ghostlock-linux-kernel/">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../styles.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "What a kernel crash can tell you about GhostLock",
+        "description": "For the GhostLock locking flaws, crash evidence and patch evidence answer different incident questions.",
+        "dateCreated": "2026-11-29",
+        "dateModified": "2026-11-29",
+        "temporalCoverage": "2026-07-08/2026-07-13",
+        "mainEntityOfPage": "https://www.derryle.com/blog/ghostlock-linux-kernel/",
+        "author": {
+          "@type": "Person",
+          "name": "Derryle Gogel",
+          "url": "https://www.derryle.com/"
+        }
+      }
+    </script>
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="../../script.js" defer></script>
+    <title>What a kernel crash can tell you about GhostLock — Derryle Gogel</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header" data-header>
+      <div class="shell header-inner">
+        <a class="brand" href="../../" aria-label="Derryle Gogel, home">
+          <span class="brand-mark" aria-hidden="true">DG</span>
+          <span class="brand-name">Derryle Gogel</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="../../#about">About</a>
+          <a href="../../#capabilities">Capabilities</a>
+          <a href="../">Blog</a>
+          <a href="../../#contact">Contact</a>
+        </nav>
+      </div>
+      <span class="scroll-progress" aria-hidden="true" data-scroll-progress></span>
+    </header>
+
+    <main id="main-content">
+      <header class="article-hero">
+        <div class="shell">
+          <a class="article-back" href="../"><span aria-hidden="true">←</span> All field notes</a>
+          <div class="article-title-grid" data-reveal>
+            <p class="article-label">Linux kernel security<time datetime="2026-07-13">Timeline · July 13, 2026</time></p>
+            <div>
+              <h1>What a kernel crash can tell you about GhostLock</h1>
+              <p class="article-deck">For the GhostLock locking flaws, crash evidence and patch evidence answer different incident questions.</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <article class="article-main">
+        <div class="shell article-layout">
+          <aside class="article-aside" aria-label="Article details">
+            <p>Reading time</p>
+            <span>3 minutes</span>
+          </aside>
+          <div class="article-prose">
+            <p>A crash after a vulnerability disclosure raises two questions. Which kernel was running when the machine stopped, and what does the crash reveal about the cause? A useful response preserves enough evidence to answer both after the host returns to service.</p>
+
+            <h2>Understand the scope of the locking flaw</h2>
+            <p>Red Hat’s July 8, 2026 GhostLock bulletin tracks CVE-2026-43499 and CVE-2026-53166 in the Linux kernel’s locking subsystem. The bulletin describes local privilege escalation or denial of service and identifies the core locking path in standard RHEL builds. It directs users to a fixed kernel and describes the limits of runtime mitigation. <a href="https://access.redhat.com/security/vulnerabilities/RHSB-2026-010">Red Hat’s GhostLock bulletin</a></p>
+
+            <p>Identify the distribution and exact running kernel on general-purpose hosts and on specialized workers with scheduling-sensitive workloads. Prioritize exposed multi-user systems and shared execution environments. Include the teams that own latency-sensitive services in the maintenance plan so a fixed build can be tested under a representative workload.</p>
+
+            <h2>Preserve the evidence of a crash</h2>
+            <p>Keep the relevant system journal, crash timestamp, boot identifier, and kernel release. If your environment collects crash dumps, handle them as sensitive data and submit them through the organization’s approved incident channel. Correlate scheduler or service changes, host telemetry, and privileged activity in the same window. A stack trace can narrow the technical investigation. A conclusion about attempted exploitation needs supporting evidence.</p>
+
+            <div class="article-callout">
+              <p>Record how the host failed, which build it was running, and what evidence supports the suspected cause.</p>
+            </div>
+
+            <h2>Verify a stable rollout</h2>
+            <p>Boot the fixed vendor kernel on a canary. Check the running build, service health, and scheduling or latency metrics relevant to that workload. Roll in batches that the service owners can observe and pause. For crash-looping hosts, retain the evidence before replacement where feasible and track which instances were rebuilt from the fixed image.</p>
+
+            <p>Keep the incident findings and remediation status visible in the same record. A fleet can finish deploying the fix while responders are still establishing the cause of a particular crash.</p>
+
+            <div class="article-end">
+              <a class="note-link" href="../ipv6-fragmentation-container-escape/">Next note · The IPv6 flaw that crossed the container boundary <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="brand footer-brand" href="../../" aria-label="Derryle Gogel, home">
+          <span class="brand-mark" aria-hidden="true">DG</span>
+          <span class="brand-name">Derryle Gogel</span>
+        </a>
+        <p>Annapolis, Maryland · East Coast</p>
+        <p>© <span data-year>2026</span> Derryle Gogel</p>
+      </div>
+    </footer>
+  </body>
+</html>

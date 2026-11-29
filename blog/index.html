@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#f4f5f7">
-    <meta name="description" content="Five years of field notes from Derryle Gogel on penetration testing, cybersecurity, systems engineering, and resilient cloud infrastructure.">
+    <meta name="description" content="Field notes from Derryle Gogel on application vulnerabilities, Linux kernel security, systems engineering, and cloud infrastructure.">
     <meta name="author" content="Derryle Gogel">
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Field Notes — Derryle Gogel">
-    <meta property="og:description" content="Five years of practical thinking on attack paths, dependable systems, and secure cloud platforms.">
+    <meta property="og:description" content="Field notes on application vulnerabilities, Linux kernel security, and dependable infrastructure.">
     <meta property="og:url" content="https://www.derryle.com/blog/">
     <meta property="og:image" content="https://www.derryle.com/assets/social-card.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,7 @@
         "@type": "Blog",
         "name": "Field Notes",
         "url": "https://www.derryle.com/blog/",
-        "description": "Five years of practical notes on penetration testing, cybersecurity, systems engineering, and cloud engineering.",
+        "description": "Field notes on application vulnerabilities, Linux kernel security, systems engineering, and cloud engineering.",
         "author": {
           "@type": "Person",
           "name": "Derryle Gogel",
@@ -61,14 +61,127 @@
           <p class="kicker">Field notes / Archive</p>
           <div class="blog-hero-copy">
             <h1 id="blog-title">Ideas from<br><em>the workbench.</em></h1>
-            <p class="blog-deck">Five years of practical thinking on attack paths, dependable systems, and cloud platforms. No trend reports—just ideas meant to survive contact with production.</p>
+            <p class="blog-deck">Field notes on software vulnerabilities, dependable systems, and cloud platforms.</p>
+            <nav class="archive-nav" aria-label="Field notes sections">
+              <a class="text-link" href="#application-security">Application security</a>
+              <a class="text-link" href="#linux-kernel-security">Linux kernel security</a>
+              <a class="text-link" href="#field-notes-archive">More field notes</a>
+            </nav>
           </div>
         </div>
       </section>
 
-      <section class="archive shell" aria-labelledby="archive-title">
+      <section class="archive archive-series shell" id="application-security" aria-labelledby="application-security-title">
         <div class="archive-heading" data-reveal>
-          <h2 id="archive-title">All field notes</h2>
+          <h2 id="application-security-title">Application security</h2>
+          <p>4 notes · Disclosure timeline dates</p>
+        </div>
+
+        <ol class="archive-list">
+          <li class="archive-entry" data-reveal>
+            <a href="java-to-shell/">
+              <time datetime="2026-11-22">Nov 22, 2026</time>
+              <h3>Java to Shell</h3>
+              <span class="archive-topic">CVE-2026-114938</span>
+              <span class="archive-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="archive-entry" data-reveal>
+            <a href="php-to-shell/">
+              <time datetime="2026-10-26">Oct 26, 2026</time>
+              <h3>PHP to Shell</h3>
+              <span class="archive-topic">CVE-2026-109618 · CVE-2026-109619</span>
+              <span class="archive-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="archive-entry" data-reveal>
+            <a href="wordpress-to-shell/">
+              <time datetime="2026-07-22">Jul 22, 2026</time>
+              <h3>WordPress to Shell</h3>
+              <span class="archive-topic">CVE-2026-63030 · CVE-2026-60137</span>
+              <span class="archive-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="archive-entry" data-reveal>
+            <a href="react-to-shell/">
+              <time datetime="2025-12-08">Dec 8, 2025</time>
+              <h3>React to Shell</h3>
+              <span class="archive-topic">CVE-2025-55182</span>
+              <span class="archive-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ol>
+      </section>
+
+      <section class="archive archive-series shell" id="linux-kernel-security" aria-labelledby="linux-kernel-security-title">
+        <div class="archive-heading" data-reveal>
+          <h2 id="linux-kernel-security-title">Linux kernel security</h2>
+          <p>7 notes · Disclosure timeline dates</p>
+        </div>
+
+        <ol class="archive-list">
+          <li class="archive-entry" data-reveal>
+            <a href="linux-kernel-advisory-november-2026/">
+              <time datetime="2026-11-29">Nov 29, 2026</time>
+              <h3>Read a kernel bulletin one build at a time</h3>
+              <span class="archive-topic">CVE-2026-99284 · CVE-2026-99388</span>
+              <span class="archive-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="archive-entry" data-reveal>
+            <a href="ghostlock-linux-kernel/">
+              <time datetime="2026-07-13">Jul 13, 2026</time>
+              <h3>What a kernel crash can tell you about GhostLock</h3>
+              <span class="archive-topic">CVE-2026-43499 · CVE-2026-53166</span>
+              <span class="archive-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="archive-entry" data-reveal>
+            <a href="ipv6-fragmentation-container-escape/">
+              <time datetime="2026-07-06">Jul 6, 2026</time>
+              <h3>The IPv6 flaw that crossed the container boundary</h3>
+              <span class="archive-topic">CVE-2026-53362</span>
+              <span class="archive-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="archive-entry" data-reveal>
+            <a href="dirty-frag-fragnesia-linux-kernel/">
+              <time datetime="2026-05-18">May 18, 2026</time>
+              <h3>Dirty Frag and Fragnesia on real fleets</h3>
+              <span class="archive-topic">CVE-2026-43284 · CVE-2026-43500 · CVE-2026-46300</span>
+              <span class="archive-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="archive-entry" data-reveal>
+            <a href="copy-fail-linux-kernel/">
+              <time datetime="2026-05-04">May 4, 2026</time>
+              <h3>What Copy Fail changed for CI runners</h3>
+              <span class="archive-topic">CVE-2026-31431</span>
+              <span class="archive-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="archive-entry" data-reveal>
+            <a href="ksmbd-linux-kernel-exposure/">
+              <time datetime="2022-12-27">Dec 27, 2022</time>
+              <h3>When file sharing runs in the kernel</h3>
+              <span class="archive-topic">CVE-2022-47939</span>
+              <span class="archive-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="archive-entry" data-reveal>
+            <a href="dirty-pipe-linux-kernel/">
+              <time datetime="2022-03-12">Mar 12, 2022</time>
+              <h3>Dirty Pipe and the limits of a read-only mount</h3>
+              <span class="archive-topic">CVE-2022-0847</span>
+              <span class="archive-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ol>
+      </section>
+
+      <section class="archive shell" id="field-notes-archive" aria-labelledby="archive-title">
+        <div class="archive-heading" data-reveal>
+          <h2 id="archive-title">More field notes</h2>
           <p>21 notes · Jul 2021—Jul 2026</p>
         </div>
 

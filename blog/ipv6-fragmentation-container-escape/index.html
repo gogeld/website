@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f4f5f7">
+    <meta name="description" content="An operator’s reading of the IPv6 fragmentation container escape, with node-level patch verification and incident scoping.">
+    <meta name="author" content="Derryle Gogel">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="The IPv6 flaw that crossed the container boundary — Derryle Gogel">
+    <meta property="og:description" content="CVE-2026-53362 makes the shared node, its workloads, and its identities part of the same incident review.">
+    <meta property="og:url" content="https://www.derryle.com/blog/ipv6-fragmentation-container-escape/">
+    <meta property="og:image" content="https://www.derryle.com/assets/social-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://www.derryle.com/blog/ipv6-fragmentation-container-escape/">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../styles.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "The IPv6 flaw that crossed the container boundary",
+        "description": "CVE-2026-53362 makes the shared node, its workloads, and its identities part of the same incident review.",
+        "dateCreated": "2026-11-29",
+        "dateModified": "2026-11-29",
+        "temporalCoverage": "2026-07-01/2026-07-06",
+        "mainEntityOfPage": "https://www.derryle.com/blog/ipv6-fragmentation-container-escape/",
+        "author": {
+          "@type": "Person",
+          "name": "Derryle Gogel",
+          "url": "https://www.derryle.com/"
+        }
+      }
+    </script>
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="../../script.js" defer></script>
+    <title>The IPv6 flaw that crossed the container boundary — Derryle Gogel</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header" data-header>
+      <div class="shell header-inner">
+        <a class="brand" href="../../" aria-label="Derryle Gogel, home">
+          <span class="brand-mark" aria-hidden="true">DG</span>
+          <span class="brand-name">Derryle Gogel</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="../../#about">About</a>
+          <a href="../../#capabilities">Capabilities</a>
+          <a href="../">Blog</a>
+          <a href="../../#contact">Contact</a>
+        </nav>
+      </div>
+      <span class="scroll-progress" aria-hidden="true" data-scroll-progress></span>
+    </header>
+
+    <main id="main-content">
+      <header class="article-hero">
+        <div class="shell">
+          <a class="article-back" href="../"><span aria-hidden="true">←</span> All field notes</a>
+          <div class="article-title-grid" data-reveal>
+            <p class="article-label">Linux kernel security<time datetime="2026-07-06">Timeline · July 6, 2026</time></p>
+            <div>
+              <h1>The IPv6 flaw that crossed the container boundary</h1>
+              <p class="article-deck">CVE-2026-53362 makes the shared node, its workloads, and its identities part of the same incident review.</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <article class="article-main">
+        <div class="shell article-layout">
+          <aside class="article-aside" aria-label="Article details">
+            <p>Reading time</p>
+            <span>3 minutes</span>
+          </aside>
+          <div class="article-prose">
+            <p>A workload can have its own image and its own network namespace while sharing a kernel with the rest of a node. When the vulnerability lives in that kernel, the node becomes the unit of remediation. CVE-2026-53362 is a concrete case for tracing that boundary before deciding what must be rebuilt.</p>
+
+            <h2>Check the platform tier that ships the kernel</h2>
+            <p>Red Hat’s July 1, 2026 bulletin describes CVE-2026-53362 as an IPv6 fragmentation flaw that could let someone with local access inside a container escape to an affected host and gain root privileges. Its bulletin identifies RHEL 10 as directly affected and records its RHEL 9-based OpenShift Container Platform as outside the affected scope. Canonical tracks status for its own kernel packages. Use the node operating system’s advisory for the exact release and flavor. <a href="https://access.redhat.com/security/vulnerabilities/RHSB-2026-009">Red Hat’s container escape bulletin</a> · <a href="https://ubuntu.com/security/CVE-2026-53362">Canonical’s package status</a></p>
+
+            <p>Vendor-documented namespace restrictions can reduce exposure on some systems. During planning, account for rootless containers and application sandboxes that depend on those namespaces. That tradeoff belongs to the node’s service owners, with the fixed kernel as the rollout destination.</p>
+
+            <h2>Replace the node and verify its return</h2>
+            <p>For a managed cluster, use the provider’s node image or kernel update and update the pool’s launch configuration. For self-managed Kubernetes, drain or replace nodes in batches the workloads can tolerate. Verify the running kernel on the replacement and confirm it can serve normal workload traffic before proceeding. <a href="https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/">Kubernetes node maintenance guidance</a></p>
+
+            <div class="article-callout">
+              <p>When evidence points to a node compromise, work outward from the node to every workload and identity that was present.</p>
+            </div>
+
+            <h2>Scope the incident to the host</h2>
+            <p>Preserve node-level and control-plane evidence if the incident team suspects an escape. Identify which workloads shared the node during the window, what the node could access, and which secrets or service identities were in use. If the host is compromised, recover through a trusted node image and scope credential replacement to the identities that could have been exposed.</p>
+
+            <div class="article-end">
+              <a class="note-link" href="../dirty-frag-fragnesia-linux-kernel/">Next note · Dirty Frag and Fragnesia on real fleets <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="brand footer-brand" href="../../" aria-label="Derryle Gogel, home">
+          <span class="brand-mark" aria-hidden="true">DG</span>
+          <span class="brand-name">Derryle Gogel</span>
+        </a>
+        <p>Annapolis, Maryland · East Coast</p>
+        <p>© <span data-year>2026</span> Derryle Gogel</p>
+      </div>
+    </footer>
+  </body>
+</html>

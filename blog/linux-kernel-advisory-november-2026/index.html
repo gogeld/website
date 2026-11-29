@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f4f5f7">
+    <meta name="description" content="Reading Red Hat’s November 2026 Linux kernel update by CVE, product stream, and running build.">
+    <meta name="author" content="Derryle Gogel">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Read a kernel bulletin one build at a time — Derryle Gogel">
+    <meta property="og:description" content="A November Red Hat bulletin puts affected, unaffected, and still-under-review kernel issues side by side.">
+    <meta property="og:url" content="https://www.derryle.com/blog/linux-kernel-advisory-november-2026/">
+    <meta property="og:image" content="https://www.derryle.com/assets/social-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://www.derryle.com/blog/linux-kernel-advisory-november-2026/">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../styles.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Read a kernel bulletin one build at a time",
+        "description": "A November Red Hat bulletin puts affected, unaffected, and still-under-review kernel issues side by side.",
+        "dateCreated": "2026-11-29",
+        "dateModified": "2026-11-29",
+        "temporalCoverage": "2026-11-26/2026-11-29",
+        "mainEntityOfPage": "https://www.derryle.com/blog/linux-kernel-advisory-november-2026/",
+        "author": {
+          "@type": "Person",
+          "name": "Derryle Gogel",
+          "url": "https://www.derryle.com/"
+        }
+      }
+    </script>
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="../../script.js" defer></script>
+    <title>Read a kernel bulletin one build at a time — Derryle Gogel</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header" data-header>
+      <div class="shell header-inner">
+        <a class="brand" href="../../" aria-label="Derryle Gogel, home">
+          <span class="brand-mark" aria-hidden="true">DG</span>
+          <span class="brand-name">Derryle Gogel</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="../../#about">About</a>
+          <a href="../../#capabilities">Capabilities</a>
+          <a href="../">Blog</a>
+          <a href="../../#contact">Contact</a>
+        </nav>
+      </div>
+      <span class="scroll-progress" aria-hidden="true" data-scroll-progress></span>
+    </header>
+
+    <main id="main-content">
+      <header class="article-hero">
+        <div class="shell">
+          <a class="article-back" href="../"><span aria-hidden="true">←</span> All field notes</a>
+          <div class="article-title-grid" data-reveal>
+            <p class="article-label">Linux kernel security<time datetime="2026-11-29">Timeline · November 29, 2026</time></p>
+            <div>
+              <h1>Read a kernel bulletin one build at a time</h1>
+              <p class="article-deck">A November Red Hat bulletin puts affected, unaffected, and still-under-review kernel issues side by side.</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <article class="article-main">
+        <div class="shell article-layout">
+          <aside class="article-aside" aria-label="Article details">
+            <p>Reading time</p>
+            <span>3 minutes</span>
+          </aside>
+          <div class="article-prose">
+            <p>A bulletin can cover several kernel flaws and lead to different decisions for every one of them. Red Hat’s late-November 2026 update to RHSB-2026-014 is a good example. It lists patches for one issue, records a different issue as outside the scope of supported Red Hat Enterprise Linux builds, and keeps others under evaluation.</p>
+
+            <h2>Turn the bulletin into a host decision</h2>
+            <p>The November 26 revision lists fixed builds for CVE-2026-99284, a networking flaw Red Hat describes as a local privilege-escalation risk. The same bulletin lists CVE-2026-99388 among issues that do not affect supported RHEL because the relevant modules or features are absent. That scope belongs to the listed Red Hat builds. Use the appropriate vendor advisory for a derivative, appliance, or independently maintained kernel. <a href="https://access.redhat.com/security/vulnerabilities/RHSB-2026-014">Red Hat’s multi-CVE kernel bulletin</a> · <a href="https://access.redhat.com/security/cve/cve-2026-99284">Red Hat’s CVE-2026-99284 assessment</a></p>
+
+            <p>For each row in the response inventory, keep the advisory revision, product stream, kernel flavor and running build, and a link to the erratum or applicability decision. A long-term support stream and a current stream can each have a different fixed package, even when the hosts run the same service.</p>
+
+            <h2>Resolve the ambiguous rows</h2>
+            <p>Keep “under evaluation” visible in the response queue. Assign an owner and a date to recheck the vendor’s position. An unsupported appliance needs a vendor response or an upgrade plan. A scanner alert on a backported build needs the package evidence that ties the running release to the vendor’s fix. Those are separate work items with different exit criteria.</p>
+
+            <div class="article-callout">
+              <p>A closure record should point from the exact CVE to a vendor decision and the build running on the machine.</p>
+            </div>
+
+            <h2>Make the rollout result auditable</h2>
+            <p>After each reboot or node replacement, collect the live kernel release from fleet inventory and reconcile it against the package matrix. Keep temporary exceptions visible until the owner confirms a fixed build or provides vendor-backed evidence that the issue is outside scope. Include the result and the date it was last checked when handing the fleet back to its operations team.</p>
+
+            <div class="article-end">
+              <a class="note-link" href="../ghostlock-linux-kernel/">Next note · What a kernel crash can tell you about GhostLock <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="brand footer-brand" href="../../" aria-label="Derryle Gogel, home">
+          <span class="brand-mark" aria-hidden="true">DG</span>
+          <span class="brand-name">Derryle Gogel</span>
+        </a>
+        <p>Annapolis, Maryland · East Coast</p>
+        <p>© <span data-year>2026</span> Derryle Gogel</p>
+      </div>
+    </footer>
+  </body>
+</html>
