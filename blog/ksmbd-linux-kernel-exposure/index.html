@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f4f5f7">
+    <meta name="description" content="A field note on CVE-2022-47939, Linux kernel SMB service exposure, and verifying the patched implementation.">
+    <meta name="author" content="Derryle Gogel">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="When file sharing runs in the kernel — Derryle Gogel">
+    <meta property="og:description" content="The 2022 ksmbd flaw shows why a service inventory needs to identify the implementation behind a listening service.">
+    <meta property="og:url" content="https://www.derryle.com/blog/ksmbd-linux-kernel-exposure/">
+    <meta property="og:image" content="https://www.derryle.com/assets/social-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://www.derryle.com/blog/ksmbd-linux-kernel-exposure/">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../styles.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "When file sharing runs in the kernel",
+        "description": "The 2022 ksmbd flaw shows why a service inventory needs to identify the implementation behind a listening service.",
+        "dateCreated": "2026-11-29",
+        "dateModified": "2026-11-29",
+        "temporalCoverage": "2022-12-22/2022-12-27",
+        "mainEntityOfPage": "https://www.derryle.com/blog/ksmbd-linux-kernel-exposure/",
+        "author": {
+          "@type": "Person",
+          "name": "Derryle Gogel",
+          "url": "https://www.derryle.com/"
+        }
+      }
+    </script>
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="../../script.js" defer></script>
+    <title>When file sharing runs in the kernel — Derryle Gogel</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header" data-header>
+      <div class="shell header-inner">
+        <a class="brand" href="../../" aria-label="Derryle Gogel, home">
+          <span class="brand-mark" aria-hidden="true">DG</span>
+          <span class="brand-name">Derryle Gogel</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="../../#about">About</a>
+          <a href="../../#capabilities">Capabilities</a>
+          <a href="../">Blog</a>
+          <a href="../../#contact">Contact</a>
+        </nav>
+      </div>
+      <span class="scroll-progress" aria-hidden="true" data-scroll-progress></span>
+    </header>
+
+    <main id="main-content">
+      <header class="article-hero">
+        <div class="shell">
+          <a class="article-back" href="../"><span aria-hidden="true">←</span> All field notes</a>
+          <div class="article-title-grid" data-reveal>
+            <p class="article-label">Linux kernel security<time datetime="2022-12-27">Timeline · December 27, 2022</time></p>
+            <div>
+              <h1>When file sharing runs in the kernel</h1>
+              <p class="article-deck">The 2022 ksmbd flaw shows why a service inventory needs to identify the implementation behind a listening service.</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <article class="article-main">
+        <div class="shell article-layout">
+          <aside class="article-aside" aria-label="Article details">
+            <p>Reading time</p>
+            <span>3 minutes</span>
+          </aside>
+          <div class="article-prose">
+            <p>An inventory entry labeled “SMB” tells an operator the protocol. During a vulnerability response, the next questions are who handles those requests and which kernel or userspace build provides that service.</p>
+
+            <h2>Identify the code behind the share</h2>
+            <p>CVE-2022-47939 was a use-after-free in <code>ksmbd</code>, the Linux kernel SMB server. The Zero Day Initiative’s December 22, 2022 disclosure says affected systems with <code>ksmbd</code> enabled could be exposed to unauthenticated remote code execution in the kernel. Canonical’s record shows that Ubuntu required separately installed tooling to enable the service and lists the fixed packages by kernel flavor. <a href="https://www.zerodayinitiative.com/advisories/ZDI-22-1690/">Zero Day Initiative disclosure</a> · <a href="https://ubuntu.com/security/CVE-2022-47939">Canonical’s ksmbd package status</a></p>
+
+            <p>Use managed configuration and the service owner’s records to identify which systems run the kernel SMB server. Add the vendor firmware or kernel build and the networks permitted to reach the service. Include storage appliances and departmental shares that may be absent from a general server inventory. Similar hostnames can hide different implementations and different remediation owners.</p>
+
+            <h2>Patch the exposed implementation</h2>
+            <p>Use the vendor’s fixed kernel or appliance firmware and verify what boots after deployment. If a system does not need to offer the service, remove it from the approved configuration. Keep necessary file sharing scoped to its intended client networks and verify a normal share operation from an approved client after changes. Monitor service and kernel health while the change is rolled out.</p>
+
+            <div class="article-callout">
+              <p>A useful inventory records the service, its implementation, the networks that can reach it, and the team that patches it.</p>
+            </div>
+
+            <h2>Include the node in the exposure review</h2>
+            <p>For a previously exposed system with suspicious behavior, preserve network and host evidence and assess the whole host. The impact described by the disclosure reaches the kernel, so the scope includes identities and data accessible from that node as well as the share itself. Keep historical reachability and the verified patch time together so a later responder can reconstruct the window.</p>
+
+            <div class="article-end">
+              <a class="note-link" href="../dirty-pipe-linux-kernel/">Next note · Dirty Pipe and the limits of a read-only mount <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="brand footer-brand" href="../../" aria-label="Derryle Gogel, home">
+          <span class="brand-mark" aria-hidden="true">DG</span>
+          <span class="brand-name">Derryle Gogel</span>
+        </a>
+        <p>Annapolis, Maryland · East Coast</p>
+        <p>© <span data-year>2026</span> Derryle Gogel</p>
+      </div>
+    </footer>
+  </body>
+</html>

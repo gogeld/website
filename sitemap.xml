@@ -2,11 +2,55 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.derryle.com/</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.derryle.com/blog/</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.derryle.com/blog/java-to-shell/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.derryle.com/blog/php-to-shell/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.derryle.com/blog/wordpress-to-shell/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.derryle.com/blog/react-to-shell/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.derryle.com/blog/linux-kernel-advisory-november-2026/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.derryle.com/blog/ghostlock-linux-kernel/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.derryle.com/blog/ipv6-fragmentation-container-escape/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.derryle.com/blog/dirty-frag-fragnesia-linux-kernel/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.derryle.com/blog/copy-fail-linux-kernel/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.derryle.com/blog/ksmbd-linux-kernel-exposure/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.derryle.com/blog/dirty-pipe-linux-kernel/</loc>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://www.derryle.com/blog/attack-paths-are-stories/</loc>

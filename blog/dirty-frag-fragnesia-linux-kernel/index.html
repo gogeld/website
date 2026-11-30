@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f4f5f7">
+    <meta name="description" content="How to scope and verify Linux updates for Dirty Frag and Fragnesia across kernel flavors and network roles.">
+    <meta name="author" content="Derryle Gogel">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Dirty Frag and Fragnesia on real fleets — Derryle Gogel">
+    <meta property="og:description" content="Which CVEs apply, which kernels need a patch, and what a VPN team needs to know before a workaround goes live.">
+    <meta property="og:url" content="https://www.derryle.com/blog/dirty-frag-fragnesia-linux-kernel/">
+    <meta property="og:image" content="https://www.derryle.com/assets/social-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://www.derryle.com/blog/dirty-frag-fragnesia-linux-kernel/">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../styles.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Dirty Frag and Fragnesia on real fleets",
+        "description": "Which CVEs apply, which kernels need a patch, and what a VPN team needs to know before a workaround goes live.",
+        "dateCreated": "2026-11-29",
+        "dateModified": "2026-11-29",
+        "temporalCoverage": "2026-05-13/2026-05-18",
+        "mainEntityOfPage": "https://www.derryle.com/blog/dirty-frag-fragnesia-linux-kernel/",
+        "author": {
+          "@type": "Person",
+          "name": "Derryle Gogel",
+          "url": "https://www.derryle.com/"
+        }
+      }
+    </script>
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="../../script.js" defer></script>
+    <title>Dirty Frag and Fragnesia on real fleets — Derryle Gogel</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header" data-header>
+      <div class="shell header-inner">
+        <a class="brand" href="../../" aria-label="Derryle Gogel, home">
+          <span class="brand-mark" aria-hidden="true">DG</span>
+          <span class="brand-name">Derryle Gogel</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="../../#about">About</a>
+          <a href="../../#capabilities">Capabilities</a>
+          <a href="../">Blog</a>
+          <a href="../../#contact">Contact</a>
+        </nav>
+      </div>
+      <span class="scroll-progress" aria-hidden="true" data-scroll-progress></span>
+    </header>
+
+    <main id="main-content">
+      <header class="article-hero">
+        <div class="shell">
+          <a class="article-back" href="../"><span aria-hidden="true">←</span> All field notes</a>
+          <div class="article-title-grid" data-reveal>
+            <p class="article-label">Linux kernel security<time datetime="2026-05-18">Timeline · May 18, 2026</time></p>
+            <div>
+              <h1>Dirty Frag and Fragnesia on real fleets</h1>
+              <p class="article-deck">Which CVEs apply, which kernels need a patch, and what a VPN team needs to know before a workaround goes live.</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <article class="article-main">
+        <div class="shell article-layout">
+          <aside class="article-aside" aria-label="Article details">
+            <p>Reading time</p>
+            <span>3 minutes</span>
+          </aside>
+          <div class="article-prose">
+            <p>A shared nickname can make a kernel advisory sound like one change. Dirty Frag and Fragnesia cover several local privilege-escalation flaws in Linux networking, and the operational answer can change with the distribution, kernel flavor, and role of the host. A VPN gateway and a batch worker may get different interim guidance even if their final fix comes from the same update stream.</p>
+
+            <h2>Track each CVE on its own row</h2>
+            <p>Fragnesia was publicly disclosed on May 13, 2026, six days after Red Hat’s Dirty Frag bulletin first appeared. Red Hat now groups CVE-2026-43284, CVE-2026-43500, and CVE-2026-46300 in that bulletin. It identifies two as affecting its products and excludes the RxRPC issue, CVE-2026-43500, for its builds. Canonical lists package-specific updates for Dirty Frag and Fragnesia and describes releases in which a single kernel update covers both. Use the advisory and package family for the machine in front of you. <a href="https://access.redhat.com/security/vulnerabilities/RHSB-2026-003">Red Hat’s Dirty Frag bulletin</a> · <a href="https://ubuntu.com/blog/fragnesia-linux-vulnerability-fixes-available">Canonical’s Fragnesia update</a></p>
+
+            <h2>Check the workload before changing a mitigation</h2>
+            <p>Some vendor workarounds change availability of networking features. An IPsec module change can affect VPN and site-to-site connectivity. Before using a documented workaround, find the network owner, record the expected effect on that product, and verify a recovery path. For a gateway, include a tunnel reestablishment test and a normal flow through the gateway in the change record.</p>
+
+            <p>Address the host kernel in shared container deployments as part of the same inventory. A patched userspace image can leave the affected host package in service. Record the running kernel build by node pool, including the base image from which replacement nodes launch.</p>
+
+            <div class="article-callout">
+              <p>Use the CVE and the vendor build as the fields that decide whether a host still needs work.</p>
+            </div>
+
+            <h2>Close both halves of the change</h2>
+            <p>After installing the fix, verify the booted kernel and exercise the normal network role of each canary. Capture the patch result and the traffic health checks together. Retire interim configuration changes when the vendor guidance and service owner support doing so. Leave a named owner for any remaining exception, with its package stream, mitigation, and planned rollout date.</p>
+
+            <div class="article-end">
+              <a class="note-link" href="../copy-fail-linux-kernel/">Next note · What Copy Fail changed for CI runners <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="brand footer-brand" href="../../" aria-label="Derryle Gogel, home">
+          <span class="brand-mark" aria-hidden="true">DG</span>
+          <span class="brand-name">Derryle Gogel</span>
+        </a>
+        <p>Annapolis, Maryland · East Coast</p>
+        <p>© <span data-year>2026</span> Derryle Gogel</p>
+      </div>
+    </footer>
+  </body>
+</html>

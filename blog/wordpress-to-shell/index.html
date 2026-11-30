@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f4f5f7">
+    <meta name="description" content="A wp2shell retrospective on WordPress core updates, fleet-wide verification, and evidence to review after exposure.">
+    <meta name="author" content="Derryle Gogel">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="WordPress to Shell — Derryle Gogel">
+    <meta property="og:description" content="How to verify which sites received the wp2shell fix and review the time each site remained exposed.">
+    <meta property="og:url" content="https://www.derryle.com/blog/wordpress-to-shell/">
+    <meta property="og:image" content="https://www.derryle.com/assets/social-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://www.derryle.com/blog/wordpress-to-shell/">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../styles.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "WordPress to Shell",
+        "description": "How to verify which sites received the wp2shell fix and review the time each site remained exposed.",
+        "dateCreated": "2026-11-29",
+        "dateModified": "2026-11-29",
+        "temporalCoverage": "2026-07-17/2026-07-22",
+        "mainEntityOfPage": "https://www.derryle.com/blog/wordpress-to-shell/",
+        "author": {
+          "@type": "Person",
+          "name": "Derryle Gogel",
+          "url": "https://www.derryle.com/"
+        }
+      }
+    </script>
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="../../script.js" defer></script>
+    <title>WordPress to Shell — Derryle Gogel</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header" data-header>
+      <div class="shell header-inner">
+        <a class="brand" href="../../" aria-label="Derryle Gogel, home">
+          <span class="brand-mark" aria-hidden="true">DG</span>
+          <span class="brand-name">Derryle Gogel</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="../../#about">About</a>
+          <a href="../../#capabilities">Capabilities</a>
+          <a href="../">Blog</a>
+          <a href="../../#contact">Contact</a>
+        </nav>
+      </div>
+      <span class="scroll-progress" aria-hidden="true" data-scroll-progress></span>
+    </header>
+
+    <main id="main-content">
+      <header class="article-hero">
+        <div class="shell">
+          <a class="article-back" href="../"><span aria-hidden="true">←</span> All field notes</a>
+          <div class="article-title-grid" data-reveal>
+            <p class="article-label">Application security<time datetime="2026-07-22">Timeline · July 22, 2026</time></p>
+            <div>
+              <h1>WordPress to Shell</h1>
+              <p class="article-deck">How to verify which sites received the wp2shell fix and review the time each site remained exposed.</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <article class="article-main">
+        <div class="shell article-layout">
+          <aside class="article-aside" aria-label="Article details">
+            <p>Reading time</p>
+            <span>3 minutes</span>
+          </aside>
+          <div class="article-prose">
+            <p>WordPress shipped its wp2shell security fixes on July 17, 2026. This retrospective uses July 22, five days after that release, as its timeline date. At that point a team running a fleet of sites had two questions to answer. Which origins were serving fixed code, and how long had each one been exposed?</p>
+
+            <h2>Read the release by branch</h2>
+            <p>WordPress credited Adam Kues of Assetnote and Searchlight Cyber with reporting a path from two core flaws to unauthenticated remote code execution, and credited TF1T, dtro, and haongo for the SQL injection report. The release tracks the issues as CVE-2026-63030 and CVE-2026-60137. WordPress 7.0.2 and 6.9.5 carried fixes for both. The 6.8 branch carried the SQL injection fix in 6.8.6. That distinction matters when the same team operates several WordPress branches. <a href="https://wordpress.org/news/2026/07/wordpress-7-0-2-release/">WordPress 7.0.2 security release</a></p>
+
+            <h2>Ask each site what it is serving</h2>
+            <p>WordPress enabled forced background updates for affected releases. A fleet can still contain immutable deployments, older restores, and staging sites whose update schedule differs from production. For every hostname, record the deployment owner, WordPress branch, current running version, and time the change reached the live origin. If a hostname has several origins, verify each one. A healthy response from a cached front page proves very little about the PHP code behind it.</p>
+
+            <p>For a managed site, ask the host for the applied version and rollout time. For a site deployed from an image, retire the affected image in the build pipeline and check what is actually running. Include sites that can return through rollback or disaster recovery. Direct verification makes it possible to identify a deployment that missed the update.</p>
+
+            <div class="article-callout">
+              <p>The evidence that closes the patch ticket is the running version for each origin, with a timestamp and an owner.</p>
+            </div>
+
+            <h2>Review the time the site was exposed</h2>
+            <p>Preserve available edge, application, and hosting logs before their retention windows close. Compare administrator accounts, active plugins, themes, and unexpected PHP files with the approved deployment. WP-CLI can verify WordPress core files against the official checksums. Pair that check with a review of site-specific code, content, and account history. <a href="https://developer.wordpress.org/cli/commands/core/verify-checksums/">WordPress core checksum verification</a></p>
+
+            <p>Record the exposure window and the evidence available for it. If the review finds an unexplained privileged change, use the incident-response process to establish what the site could access and recover from a trusted deployment. Keep that record alongside the patch result so the team can answer both questions during handoff.</p>
+
+            <div class="article-end">
+              <a class="note-link" href="../react-to-shell/">Next note · React to Shell <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="brand footer-brand" href="../../" aria-label="Derryle Gogel, home">
+          <span class="brand-mark" aria-hidden="true">DG</span>
+          <span class="brand-name">Derryle Gogel</span>
+        </a>
+        <p>Annapolis, Maryland · East Coast</p>
+        <p>© <span data-year>2026</span> Derryle Gogel</p>
+      </div>
+    </footer>
+  </body>
+</html>

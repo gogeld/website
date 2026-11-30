@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f4f5f7">
+    <meta name="description" content="Copy Fail and CVE-2026-31431 explained through Linux runner exposure, kernel updates, and build provenance.">
+    <meta name="author" content="Derryle Gogel">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="What Copy Fail changed for CI runners — Derryle Gogel">
+    <meta property="og:description" content="CVE-2026-31431 made the kernel under a build job part of the software supply-chain review.">
+    <meta property="og:url" content="https://www.derryle.com/blog/copy-fail-linux-kernel/">
+    <meta property="og:image" content="https://www.derryle.com/assets/social-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://www.derryle.com/blog/copy-fail-linux-kernel/">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../styles.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "What Copy Fail changed for CI runners",
+        "description": "CVE-2026-31431 made the kernel under a build job part of the software supply-chain review.",
+        "dateCreated": "2026-11-29",
+        "dateModified": "2026-11-29",
+        "temporalCoverage": "2026-04-29/2026-05-04",
+        "mainEntityOfPage": "https://www.derryle.com/blog/copy-fail-linux-kernel/",
+        "author": {
+          "@type": "Person",
+          "name": "Derryle Gogel",
+          "url": "https://www.derryle.com/"
+        }
+      }
+    </script>
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="../../script.js" defer></script>
+    <title>What Copy Fail changed for CI runners — Derryle Gogel</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header" data-header>
+      <div class="shell header-inner">
+        <a class="brand" href="../../" aria-label="Derryle Gogel, home">
+          <span class="brand-mark" aria-hidden="true">DG</span>
+          <span class="brand-name">Derryle Gogel</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="../../#about">About</a>
+          <a href="../../#capabilities">Capabilities</a>
+          <a href="../">Blog</a>
+          <a href="../../#contact">Contact</a>
+        </nav>
+      </div>
+      <span class="scroll-progress" aria-hidden="true" data-scroll-progress></span>
+    </header>
+
+    <main id="main-content">
+      <header class="article-hero">
+        <div class="shell">
+          <a class="article-back" href="../"><span aria-hidden="true">←</span> All field notes</a>
+          <div class="article-title-grid" data-reveal>
+            <p class="article-label">Linux kernel security<time datetime="2026-05-04">Timeline · May 4, 2026</time></p>
+            <div>
+              <h1>What Copy Fail changed for CI runners</h1>
+              <p class="article-deck">CVE-2026-31431 made the kernel under a build job part of the software supply-chain review.</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <article class="article-main">
+        <div class="shell article-layout">
+          <aside class="article-aside" aria-label="Article details">
+            <p>Reading time</p>
+            <span>3 minutes</span>
+          </aside>
+          <div class="article-prose">
+            <p>A CI runner lives between input from a repository and output that another system may trust. A job can run build scripts with a restricted account, while the host holds credentials for artifact storage, deployment, or workload identity. A local privilege-escalation flaw can change what sits between those two halves of the system.</p>
+
+            <h2>Look below the job container</h2>
+            <p>Copy Fail, CVE-2026-31431, was publicly disclosed on April 29, 2026. It affects the Linux kernel’s cryptographic subsystem and can let a local process gain privileges beyond those assigned to it. Build containers that use the host kernel make the runner image and the node build relevant to remediation. Canonical and Red Hat published fixes for affected product streams. <a href="https://ubuntu.com/blog/copy-fail-vulnerability-fixes-available">Canonical’s Copy Fail updates</a> · <a href="https://access.redhat.com/security/vulnerabilities/RHSB-2026-002">Red Hat’s Copy Fail bulletin</a></p>
+
+            <p>Start with runner groups that execute contributions from less-trusted repositories or teams. Record where those jobs can land, which kernel runs on those workers, and which credentials or persistent caches are present. A short-lived job can still share a long-lived machine with work from another repository.</p>
+
+            <h2>Replace the image and the worker</h2>
+            <p>Apply the fixed vendor kernel, reboot or replace the workers, and verify the running build before allowing new jobs. Update the image that creates autoscaled workers as well. A practical closeout is to confirm that a fresh runner and every surviving worker advertise a build covered by the advisory. A newly patched worker says little about the next one launched from an older template.</p>
+
+            <div class="article-callout">
+              <p>The useful inventory joins the job, the worker that ran it, and the artifacts that left that worker.</p>
+            </div>
+
+            <h2>Trace the artifacts from the exposure window</h2>
+            <p>If a runner shows signs of compromise, preserve its job history and correlate image provenance, identity activity, and publish events. Use the job-to-worker record to identify artifacts and credentials that need review. For releases with unclear provenance, coordinate a rebuild on a trusted runner and compare the signed output and deployment history before restoring confidence in the release path.</p>
+
+            <p>Dedicate separate, short-lived runners and narrowly scoped identities to work with different trust levels. The next kernel advisory will still require a patch. It will also be easier to see which jobs and artifacts belong in the response.</p>
+
+            <div class="article-end">
+              <a class="note-link" href="../ksmbd-linux-kernel-exposure/">Next note · When file sharing runs in the kernel <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="brand footer-brand" href="../../" aria-label="Derryle Gogel, home">
+          <span class="brand-mark" aria-hidden="true">DG</span>
+          <span class="brand-name">Derryle Gogel</span>
+        </a>
+        <p>Annapolis, Maryland · East Coast</p>
+        <p>© <span data-year>2026</span> Derryle Gogel</p>
+      </div>
+    </footer>
+  </body>
+</html>
